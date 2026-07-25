@@ -73,13 +73,11 @@ const AlienText = ({ text, isUnlocked }: { text: string, isUnlocked: boolean }) 
     const chars = "アイウエオカキクケコサシスセソタチツテトナニヌネノ!<>-_\\\\/[]{}—=+*^?#";
     
     if (!isUnlocked) {
-      // โหมดเข้ารหัส: สุ่มตัวหนังสือตลอดเวลา
       const interval = setInterval(() => {
         setDisplay(text.split('').map(c => c === ' ' ? ' ' : chars[Math.floor(Math.random() * chars.length)]).join(''));
       }, 100);
       return () => clearInterval(interval);
     } else {
-      // โหมดถอดรหัส: ค่อยๆ เปลี่ยนกลับเป็นภาษาอังกฤษ
       let iterations = 0;
       const interval = setInterval(() => {
         setDisplay(text.split('').map((c, i) => c === ' ' ? ' ' : (i < iterations ? text[i] : chars[Math.floor(Math.random() * chars.length)])).join(''));
@@ -126,7 +124,7 @@ const DecryptCard = ({ title, subtitle, desc, colorClass, bgHoverClass, borderHo
   }, [isUnlocked, title, subtitle, desc]);
 
   const handleMouseEnter = () => {
-    if (!isUnlocked) return; // ทำเอฟเฟกต์เฉพาะตอนปลดล็อคแล้ว
+    if (!isUnlocked) return;
     let iterations = 0;
     const interval = setInterval(() => {
       setDisplayTitle((prev: any) => 
@@ -179,7 +177,6 @@ export default function Home() {
   
   const isUnlocked = phase === 6;
 
-  // สลับชื่อ
   useEffect(() => {
     const nameInterval = setInterval(() => {
       setNameIndex((prev) => (prev + 1) % aliases.length);
@@ -187,7 +184,6 @@ export default function Home() {
     return () => clearInterval(nameInterval);
   }, [aliases.length]);
 
-  // สุ่ม IP ปลอม
   useEffect(() => {
     setFakeIp(`${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.xx`);
   }, []);
@@ -319,15 +315,28 @@ export default function Home() {
     
     if (code.trim().toLowerCase() === "/unlock") {
       setPhase(6); 
-      setLogs(prev => [
-        ...prev,
+      // เปลี่ยน Log ฝั่งซ้ายเป็นคำว่า CHISA สลับกับรูปหัวใจขนาดใหญ่
+      setLogs([
         "==================================",
         "[SUCCESS] SYSTEM OVERRIDE ACCEPTED",
-        "DATA PURGE CANCELED",
-        "DECRYPTING PROFILE DATA...",
-        "ROOT ACCESS GRANTED",
-        "WELCOME BACK, MASTER.",
-        "=================================="
+        "ROOT ACCESS GRANTED. WELCOME MASTER.",
+        "==================================",
+        " ██████╗██╗  ██╗██╗███████╗ █████╗ ",
+        "██╔════╝██║  ██║██║██╔════╝██╔══██╗",
+        "██║     ███████║██║███████╗███████║",
+        "██║     ██╔══██║██║╚════██║██╔══██║",
+        "╚██████╗██║  ██║██║███████║██║  ██║",
+        " ╚═════╝╚═╝  ╚═╝╚═╝╚══════╝╚═╝  ╚═╝",
+        " ❤️❤️❤️         ❤️❤️❤️ ",
+        "❤️❤️❤️❤️❤️     ❤️❤️❤️❤️❤️",
+        "❤️❤️❤️❤️❤️❤️   ❤️❤️❤️❤️❤️❤️",
+        " ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️ ",
+        "   ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️   ",
+        "     ❤️❤️❤️❤️❤️❤️❤️❤️❤️     ",
+        "       ❤️❤️❤️❤️❤️❤️❤️       ",
+        "         ❤️❤️❤️❤️❤️         ",
+        "           ❤️❤️❤️           ",
+        "             ❤️             "
       ]);
     }
   };
@@ -381,14 +390,14 @@ export default function Home() {
       <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,transparent_0%,#000_85%)] pointer-events-none" />
       <div className="scanlines z-10" />
 
-      {/* ---------------- LEFT PANE: ENDLESS DATA STREAM / LOCKDOWN ---------------- */}
+      {/* ---------------- LEFT PANE: ENDLESS DATA STREAM / LOCKDOWN / CHISA & HEART ---------------- */}
       <div className="relative z-20 flex w-full lg:w-1/2 flex-col p-4 lg:p-8 h-[40vh] lg:h-screen overflow-hidden border-b lg:border-b-0 lg:border-r border-red-500/30 bg-black/60 backdrop-blur-sm">
         
         <div className="flex items-center gap-3 mb-4 border-b border-red-500/50 pb-2">
           {phase === 6 ? (
             <>
-              <FaUnlock className="text-xl neon text-green-400" />
-              <h2 className="text-lg font-bold tracking-widest text-green-400">SYSTEM_UNLOCKED // ROOT_ACCESS</h2>
+              <FaUnlock className="text-xl neon text-[#ff00ff] animate-pulse" />
+              <h2 className="text-lg font-bold tracking-widest text-[#ff00ff]">SYSTEM_UNLOCKED // LOVER_MODE</h2>
             </>
           ) : (
             <>
@@ -430,19 +439,27 @@ export default function Home() {
             </div>
           </motion.div>
         ) : (
-          <div ref={logContainerRef} className="flex-1 overflow-y-auto pr-2 space-y-1 text-[11px] lg:text-xs scrollbar-hide opacity-90">
+          <div ref={logContainerRef} className={`flex-1 overflow-y-auto pr-2 space-y-1 ${phase === 6 ? 'flex flex-col items-center justify-center text-center' : ''} text-[10px] lg:text-xs scrollbar-hide opacity-95`}>
             {logs.map((log, index) => {
               let logStyle = "text-cyan-400 opacity-80"; 
               let prefix = "attacker@kali:~#";
               let prefixStyle = "text-cyan-700";
 
+              if (phase === 6 && (log.includes("██") || log.includes("❤️❤️"))) {
+                return (
+                  <div key={index} className="text-[#ff00ff] font-bold text-[9px] lg:text-xs drop-shadow-[0_0_10px_#ff00ff] whitespace-pre leading-none my-0.5">
+                    {log}
+                  </div>
+                );
+              }
+
               if (log.includes("DO NOT ATTEMPT TO HACK")) {
                 logStyle = "text-red-500 font-bold text-sm lg:text-base bg-red-900/40 p-1 glitch border-l-4 border-red-500 my-2 uppercase";
                 prefix = "";
-              } else if (log.includes("[SUCCESS]") || log.includes("WELCOME BACK") || log.includes("DECRYPTING")) {
-                logStyle = "text-green-400 font-bold bg-green-900/30 p-2 my-2 border-l-4 border-green-500";
+              } else if (log.includes("[SUCCESS]") || log.includes("WELCOME MASTER") || log.includes("ROOT ACCESS")) {
+                logStyle = "text-[#ff00ff] font-bold bg-[#ff00ff]/10 p-2 my-2 border-l-4 border-[#ff00ff]";
                 prefix = "system@root:~#";
-                prefixStyle = "text-green-700";
+                prefixStyle = "text-[#ff00ff]/60";
               } else if (log.includes("WARNING: INTRUSION")) {
                 logStyle = "text-yellow-400 font-bold bg-yellow-900/30 p-2 my-2 border-l-4 border-yellow-500";
                 prefix = "system@def:~#";
@@ -456,7 +473,7 @@ export default function Home() {
                 prefix = "system@def:~#";
                 prefixStyle = "text-red-800";
               } else if (log.includes("===")) {
-                logStyle = "text-cyan-400 font-bold opacity-50";
+                logStyle = "text-[#ff00ff] font-bold opacity-50";
                 prefix = "";
               } else if (log.includes("[ATTACK]")) {
                 logStyle = "text-cyan-300 opacity-80";
@@ -464,7 +481,7 @@ export default function Home() {
 
               return (
                 <div key={index} className={logStyle}>
-                  {prefix && (
+                  {prefix && phase !== 6 && (
                     <span className={`opacity-60 mr-2 ${prefixStyle}`}>{prefix}</span>
                   )}
                   {log}
@@ -512,7 +529,6 @@ export default function Home() {
               <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-cyan-400 z-20" />
               <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#ff00ff] z-20" />
               
-              {/* ซ่อนรูปจริงถ้ายังไม่ปลดล็อค */}
               <Image 
                 src="/profile.jpg" 
                 fill 
@@ -529,7 +545,7 @@ export default function Home() {
 
             <div className="flex-1 flex flex-col justify-between w-full">
               <div className="flex justify-between items-end border-b border-cyan-500/30 pb-2">
-                <h1 className={`glitch neon text-2xl lg:text-4xl font-black tracking-widest uppercase leading-none m-0 ${isUnlocked ? 'text-green-400' : 'text-white'}`}>
+                <h1 className={`glitch neon text-2xl lg:text-4xl font-black tracking-widest uppercase leading-none m-0 ${isUnlocked ? 'text-[#ff00ff]' : 'text-white'}`}>
                   <AlienText text={aliases[nameIndex]} isUnlocked={isUnlocked} />
                 </h1>
                 <span className="text-[10px] text-cyan-500 tracking-widest bg-cyan-950/50 px-2 py-1 border border-cyan-900 shrink-0 ml-2">

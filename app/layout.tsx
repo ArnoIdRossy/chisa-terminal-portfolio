@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CHISA // SYSTEM_ROO",
+  title: "CHISA // SYSTEM_ROOT",
   description: "Chisa Portfolio",
 };
 
